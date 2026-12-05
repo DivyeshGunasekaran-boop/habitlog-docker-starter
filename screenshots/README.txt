@@ -1,1 +1,1 @@
-Put your two screenshots in this folder (see question.md, Task 4).
+Put the genuine Render deploy-log screenshot and browser /health screenshot in this folder after deployment.

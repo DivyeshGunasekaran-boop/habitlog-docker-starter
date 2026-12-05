@@ -4,13 +4,12 @@ import pg from "pg";
 
 const app = express();
 
-// TODO 1: these three values are hardcoded. Read them from environment variables.
-const port = 5000;
+const port = process.env.PORT || 5000;
 const pool = new pg.Pool({
-  connectionString: "postgresql://postgres:postgres@localhost:5432/habitlog",
+  connectionString: process.env.DATABASE_URL,
 });
 
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: process.env.CORS_ORIGIN }));
 app.use(express.json());
 
 // Retry until PostgreSQL is ready, then create the table
